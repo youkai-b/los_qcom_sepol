@@ -38,6 +38,12 @@ ifneq (,$(filter sdm660 msm8937 msm8953 msm8996 msm8998, $(TARGET_BOARD_PLATFORM
                  $(SEPOLICY_PATH)/legacy/vendor/ssg \
                  $(SEPOLICY_PATH)/legacy/vendor/common
 
+    ifeq ($(TARGET_USES_LOGDUMP_AS_METADATA),true)
+        BOARD_SEPOLICY_M4DEFS += logdump_partition=metadata_block_device
+    else
+        BOARD_VENDOR_SEPOLICY_DIRS += $(SEPOLICY_PATH)/legacy/vendor/common/logdump
+    endif
+
     ifeq ($(TARGET_SEPOLICY_DIR),)
       BOARD_VENDOR_SEPOLICY_DIRS += $(SEPOLICY_PATH)/legacy/vendor/$(TARGET_BOARD_PLATFORM)
     else
